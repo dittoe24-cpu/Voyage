@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Flatpickr CSS (add in <head>) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -76,7 +78,12 @@
       <div class="search-divider"></div>
       <div class="search-field">
         <label>When</label>
-        <input type="text" placeholder="Add dates" />
+        <!-- Calendar widget -->
+        <div class="trip-dates">
+          <label for="trip-date-range" class="sr-only">Select your travel dates</label>
+          <input type="text" id="trip-date-range" placeholder="Check-in — Check-out" readonly>
+          <p id="trip-date-summary" class="date-summary"></p>
+        </div>
       </div>
       <div class="search-divider"></div>
       <div class="search-field">
@@ -154,14 +161,14 @@
       <div class="experiences-grid">
         <div class="exp-card">
           <div class="exp-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2[...]
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2[...]"/>
           </div>
           <h3>Cultural Immersion</h3>
           <p>Dive deep into local traditions, cuisine, and history with expert guides who call these places home.</p>
         </div>
         <div class="exp-card">
           <div class="exp-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13[...]
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13[...]"/>
           </div>
           <h3>Luxury Escapes</h3>
           <p>Indulge in world-class resorts, private villas, and bespoke itineraries crafted for the discerning traveler.</p>
@@ -175,7 +182,7 @@
         </div>
         <div class="exp-card">
           <div class="exp-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356[...]
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356[...]"/>
           </div>
           <h3>Group Tours</h3>
           <p>Meet like-minded explorers on curated small-group tours designed to create lifelong friendships.</p>
@@ -248,7 +255,7 @@
       <div class="testimonials-grid">
         <div class="testimonial-card">
           <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p>"Voyage turned our honeymoon into the most magical experience of our lives. Every detail was perfect — from the private villa in Santorini to the sunset boat tour. We are already planni[...]
+          <p>"Voyage turned our honeymoon into the most magical experience of our lives. Every detail was perfect — from the private villa in Santorini to the sunset boat tour. We are already planni[...]" 
           <div class="testimonial-author">
             <div class="author-avatar" style="background:#c9a96e">S</div>
             <div>
@@ -259,7 +266,7 @@
         </div>
         <div class="testimonial-card">
           <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p>"The Japan trip exceeded every expectation. Our guide was incredibly knowledgeable and the itinerary struck the perfect balance of culture, food, and downtime. 10 out of 10, no hesitation[...]
+          <p>"The Japan trip exceeded every expectation. Our guide was incredibly knowledgeable and the itinerary struck the perfect balance of culture, food, and downtime. 10 out of 10, no hesitation[...]" 
           <div class="testimonial-author">
             <div class="author-avatar" style="background:#6e9ec9">R</div>
             <div>
@@ -270,7 +277,7 @@
         </div>
         <div class="testimonial-card">
           <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p>"As a solo traveler, I was nervous, but the group tour to Peru made me feel safe and included from day one. I made friends for life and saw things I never would have found on my own."</p>[...]
+          <p>"As a solo traveler, I was nervous, but the group tour to Peru made me feel safe and included from day one. I made friends for life and saw things I never would have found on my own."</p> [...]
           <div class="testimonial-author">
             <div class="author-avatar" style="background:#9ec96e">A</div>
             <div>
@@ -295,9 +302,9 @@
             <p class="section-eyebrow">Get to know us</p>
             <h2>About Voyage</h2>
           </div>
-          <p class="about-text">Hi! I'm the founder and travel curator behind Voyage. With over 15 years of experience exploring the world's most breathtaking destinations, I created Voyage to share my passion for authentic, meaningful travel.</p>
-          <p class="about-text">Every trip we craft tells a story — whether you're seeking cultural immersion, luxury escapes, or heart-pounding adventures. I personally vet every destination, guide, and experience to ensure it meets our highest standards of excellence.</p>
-          <p class="about-text">My mission is simple: to help travelers like you discover not just new places, but new versions of yourselves. Travel changes you. Let me help you find your next transformation.</p>
+          <p class="about-text">Hi! I'm the founder and travel curator behind Voyage. With over 15 years of experience exploring the world's most breathtaking destinations, I created Voyage to share m[...]</p>
+          <p class="about-text">Every trip we craft tells a story — whether you're seeking cultural immersion, luxury escapes, or heart-pounding adventures. I personally vet every destination, guide[...]</p>
+          <p class="about-text">My mission is simple: to help travelers like you discover not just new places, but new versions of yourselves. Travel changes you. Let me help you find your next transf[...]</p>
           <div class="about-stats">
             <div class="about-stat">
               <div class="stat-figure">15+</div>
@@ -344,10 +351,10 @@
           <p>Crafting unforgettable journeys since 2015. Travel is not just where you go — it's who you become.</p>
           <div class="social-links">
             <a href="#" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy=[...]
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy=[...]/></svg>
             </a>
             <a href="#" aria-label="Twitter/X">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1[...]
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1[...]/></svg>
             </a>
             <a href="#" aria-label="Facebook">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
@@ -395,6 +402,31 @@
       </div>
     </div>
   </footer>
+
+  <!-- Flatpickr JS (add before closing </body>, before your script.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.flatpickr) {
+        flatpickr('#trip-date-range', {
+          mode: 'range',
+          dateFormat: 'Y-m-d',
+          minDate: 'today',
+          onChange: function(selectedDates, dateStr, instance) {
+            var summary = document.getElementById('trip-date-summary');
+            if (!summary) return;
+            if (selectedDates.length === 2) {
+              summary.textContent = 'Selected: ' + instance.formatDate(selectedDates[0], 'Y-m-d') + ' — ' + instance.formatDate(selectedDates[1], 'Y-m-d');
+            } else if (selectedDates.length === 1) {
+              summary.textContent = 'Selected: ' + instance.formatDate(selectedDates[0], 'Y-m-d');
+            } else {
+              summary.textContent = '';
+            }
+          }
+        });
+      }
+    });
+  </script>
 
   <script src="script.js"></script>
 </body>

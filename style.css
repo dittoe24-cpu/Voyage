@@ -763,3 +763,123 @@ h3 { font-size: 1.35rem; font-weight: 700; }
   .footer-bottom { flex-direction: column; text-align: center; }
   .footer-legal { justify-content: center; }
 }
+
+
+/* =============================================
+   SEARCH - WHERE DROPDOWN
+   ============================================= */
+.where-field { position: relative; }
+
+#whereInput { cursor: pointer; }
+
+.dest-dropdown {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: -1rem;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  min-width: 210px;
+  z-index: 200;
+  display: none;
+  border: 1px solid rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+.dest-dropdown.open { display: block; }
+
+.dest-option {
+  padding: 0.7rem 1.2rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: var(--text);
+  transition: background var(--transition);
+}
+.dest-option:hover { background: var(--muted); }
+.dest-open { font-weight: 600; color: var(--gold); }
+.dest-divider { height: 1px; background: #eee; margin: 0.2rem 0; }
+
+/* =============================================
+   SEARCH - WHEN TABS
+   ============================================= */
+.when-field { position: relative; }
+
+.when-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+}
+.when-label-row label { margin-bottom: 0; }
+
+.when-tabs {
+  display: flex;
+  background: #f0ece4;
+  border-radius: 100px;
+  padding: 2px;
+}
+.when-tab {
+  background: none;
+  border: none;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 100px;
+  color: var(--text-2);
+  transition: var(--transition);
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.when-tab-active {
+  background: var(--white);
+  color: var(--dark);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+
+/* =============================================
+   SEARCH - MONTH CHIPS
+   ============================================= */
+.month-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.1rem;
+}
+.month-chip {
+  padding: 0.22rem 0.65rem;
+  border-radius: 100px;
+  border: 1.5px solid #e0e0e0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  background: transparent;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  white-space: nowrap;
+}
+.month-chip:hover { border-color: var(--gold); color: #b8913a; }
+.month-chip.selected {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--dark);
+  font-weight: 600;
+}
+
+/* sr-only utility */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+/* date summary small text */
+.date-summary {
+  font-size: 0.72rem;
+  color: var(--text-2);
+  margin-top: 0.15rem;
+}

@@ -72,15 +72,15 @@
     <div class="search-card">
       <div class="search-field where-field" id="whereField">
         <label>Where</label>
-        <input type="text" id="whereInput" placeholder="Search destinations..." readonly />
-        <div class="dest-dropdown" id="destDropdown">
-          <div class="dest-option dest-open" data-value="Open to anything">Open to anything</div>
+        <input type="text" id="whereInput" placeholder="Search destinations..." readonly aria-haspopup="listbox" aria-expanded="false" />
+        <div class="dest-dropdown" id="destDropdown" role="listbox" aria-label="Continent selector">
+          <div class="dest-option dest-open" data-value="Open to anything" tabindex="0">Open to anything</div>
           <div class="dest-divider"></div>
-          <div class="dest-option" data-value="Europe">Europe</div>
-          <div class="dest-option" data-value="Asia">Asia</div>
-          <div class="dest-option" data-value="Africa">Africa</div>
-          <div class="dest-option" data-value="Americas">Americas</div>
-          <div class="dest-option" data-value="Oceania">Oceania</div>
+          <div class="dest-option" data-value="Europe" tabindex="0">Europe</div>
+          <div class="dest-option" data-value="Asia" tabindex="0">Asia</div>
+          <div class="dest-option" data-value="Africa" tabindex="0">Africa</div>
+          <div class="dest-option" data-value="Americas" tabindex="0">Americas</div>
+          <div class="dest-option" data-value="Oceania" tabindex="0">Oceania</div>
         </div>
       </div>
       <div class="search-divider"></div>
@@ -110,62 +110,6 @@
     </div>
   </section>
 
-  <!-- DESTINATIONS -->
-  <section class="section" id="destinations">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-eyebrow">Handpicked for you</p>
-        <h2>Top Destinations</h2>
-        <p class="section-sub">Explore our most-loved destinations, chosen for their beauty, culture, and unforgettable experiences.</p>
-      </div>
-      <div class="destinations-grid">
-        <div class="dest-card dest-large" data-dest="Santorini">
-          <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=900&q=80')"></div>
-          <div class="dest-info">
-            <span class="dest-tag">Europe</span>
-            <h3>Santorini</h3>
-            <p>Greece</p>
-          </div>
-        </div>
-        <div class="dest-card" data-dest="Kyoto">
-          <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80')"></div>
-          <div class="dest-info">
-            <span class="dest-tag">Asia</span>
-            <h3>Kyoto</h3>
-            <p>Japan</p>
-          </div>
-        </div>
-        <div class="dest-card" data-dest="Machu Picchu">
-          <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=600&q=80')"></div>
-          <div class="dest-info">
-            <span class="dest-tag">Americas</span>
-            <h3>Machu Picchu</h3>
-            <p>Peru</p>
-          </div>
-        </div>
-        <div class="dest-card" data-dest="Amalfi Coast">
-          <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=600&q=80')"></div>
-          <div class="dest-info">
-            <span class="dest-tag">Europe</span>
-            <h3>Amalfi Coast</h3>
-            <p>Italy</p>
-          </div>
-        </div>
-        <div class="dest-card" data-dest="Bali">
-          <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80')"></div>
-          <div class="dest-info">
-            <span class="dest-tag">Asia</span>
-            <h3>Bali</h3>
-            <p>Indonesia</p>
-          </div>
-        </div>
-      </div>
-      <div class="center-link">
-        <a href="#" class="btn btn-outline">Explore All Destinations</a>
-      </div>
-    </div>
-  </section>
-
   <!-- EXPERIENCES -->
   <section class="section section-dark" id="experiences">
     <div class="container">
@@ -177,7 +121,7 @@
       <div class="experiences-grid">
         <div class="exp-card">
           <div class="exp-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2"/></svg>
           </div>
           <h3>Cultural Immersion</h3>
           <p>Dive deep into local traditions, cuisine, and history with expert guides who call these places home.</p>
@@ -198,7 +142,7 @@
         </div>
         <div class="exp-card">
           <div class="exp-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 01[...]/></svg>
           </div>
           <h3>Group Tours</h3>
           <p>Meet like-minded explorers on curated small-group tours designed to create lifelong friendships.</p>
@@ -207,57 +151,94 @@
     </div>
   </section>
 
-  <!-- FEATURED TRIPS -->
-  <section class="section" id="trips">
+  <!-- PRICING (REPLACED PLACEHOLDER CONTENT) -->
+  <section class="section" id="pricing">
     <div class="container">
       <div class="section-header">
-        <p class="section-eyebrow">Curated itineraries</p>
-        <h2>Featured Trips</h2>
-        <p class="section-sub">Each trip is meticulously planned so you can focus on the moments that matter.</p>
+        <p class="section-eyebrow">Travel Planning Pricing</p>
+        <h2>Pricing Structure</h2>
+        <p class="section-sub">Use the calculator below to see pricing for standard itineraries. Custom quotes are available for complex requests.</p>
       </div>
-      <div class="trips-grid">
-        <div class="trip-card">
-          <div class="trip-img" style="background-image:url('https://images.unsplash.com/photo-1499678329028-101435549a4e?w=700&q=80')">
-            <span class="trip-badge">Bestseller</span>
+
+      <div class="pricing-grid">
+        <div class="pricing-main">
+          <h3>Pricing Structure</h3>
+          <ul>
+            <li><strong>Minimum trip length:</strong> 3 days</li>
+            <li><strong>Starting price:</strong> <strong>$150</strong> (covers a 3-day itinerary)</li>
+          </ul>
+
+          <h4>Pricing Table</h4>
+          <div class="table-wrap">
+            <table class="pricing-table" aria-describedby="pricing-desc">
+              <thead>
+                <tr><th>Trip Length</th><th style="text-align:right">Price</th></tr>
+              </thead>
+              <tbody id="pricingTableBody">
+                <tr data-days="3"><td>3 Days</td><td style="text-align:right">$150</td></tr>
+                <tr data-days="4"><td>4 Days</td><td style="text-align:right">$175</td></tr>
+                <tr data-days="5"><td>5 Days</td><td style="text-align:right">$200</td></tr>
+                <tr data-days="6"><td>6 Days</td><td style="text-align:right">$225</td></tr>
+                <tr data-days="7"><td>7 Days</td><td style="text-align:right">$250</td></tr>
+                <tr data-days="8"><td>8 Days</td><td style="text-align:right">$280</td></tr>
+                <tr data-days="9"><td>9 Days</td><td style="text-align:right">$310</td></tr>
+                <tr data-days="10"><td>10 Days</td><td style="text-align:right">$340</td></tr>
+                <tr data-days="11"><td>11 Days</td><td style="text-align:right">$370</td></tr>
+                <tr data-days="12"><td>12 Days</td><td style="text-align:right">$400</td></tr>
+                <tr data-days="13"><td>13 Days</td><td style="text-align:right">$430</td></tr>
+                <tr data-days="14"><td>14 Days</td><td style="text-align:right">$460</td></tr>
+              </tbody>
+            </table>
+            <p id="pricing-desc" style="margin-top:0.5rem">Pricing shown follows the standard structure; use the calculator to preview a custom price.</p>
           </div>
-          <div class="trip-body">
-            <div class="trip-meta"><span>10 Days</span><span>Europe</span></div>
-            <h3>The Amalfi Dream</h3>
-            <p>Cliffside villages, cerulean waters, and the finest Italian cuisine on this iconic coastal journey.</p>
-            <div class="trip-footer">
-              <div class="trip-price"><span class="price-from">From</span><span class="price-num">$3,299</span></div>
-              <a href="#" class="btn btn-sm btn-primary">View Trip</a>
-            </div>
-          </div>
+
+          <h4>Pricing Rules</h4>
+          <ul>
+            <li>The minimum itinerary length is <strong>3 days</strong>.</li>
+            <li>A 3-day itinerary costs <strong>$150</strong>.</li>
+            <li>Days <strong>4–7</strong> increase the price by <strong>$25 per additional day</strong>.</li>
+            <li>Days <strong>8 and beyond</strong> increase the price by <strong>$30 per additional day</strong>.</li>
+          </ul>
+
+          <p><strong>Formula:</strong></p>
+          <ul>
+            <li>3 days = $150</li>
+            <li>4–7 days = $150 + ($25 × (days − 3))</li>
+            <li>8+ days = $250 + ($30 × (days − 7))</li>
+          </ul>
+
+          <h4>What's Included</h4>
+          <ul>
+            <li>A completely customized travel itinerary</li>
+            <li>Day-by-day schedule</li>
+            <li>Hotel recommendations</li>
+            <li>Restaurant recommendations</li>
+            <li>Activity and sightseeing recommendations</li>
+            <li>Transportation guidance (walking, driving, train, flights, ferries, etc.)</li>
+            <li>Google Maps links and navigation suggestions where applicable</li>
+            <li>Travel tips and local recommendations</li>
+            <li>A polished digital itinerary that is easy to use during the trip</li>
+          </ul>
+
+          <h4>Custom Quotes</h4>
+          <p>Trips that involve exceptionally complex logistics (multiple continents, cruises, large groups, destination weddings, corporate travel, etc.) may require a custom quote outside the standard pricing structure.</p>
         </div>
-        <div class="trip-card">
-          <div class="trip-img" style="background-image:url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=700&q=80')">
-            <span class="trip-badge trip-badge-new">New</span>
-          </div>
-          <div class="trip-body">
-            <div class="trip-meta"><span>14 Days</span><span>Asia</span></div>
-            <h3>Japan in Full Bloom</h3>
-            <p>Ancient temples, bullet trains, and cherry blossoms — experience Japan at its most breathtaking.</p>
-            <div class="trip-footer">
-              <div class="trip-price"><span class="price-from">From</span><span class="price-num">$4,199</span></div>
-              <a href="#" class="btn btn-sm btn-primary">View Trip</a>
+
+        <aside class="pricing-aside">
+          <div class="calculator-card">
+            <h3>Pricing Calculator</h3>
+            <label for="pricingDays">Select trip length (days)</label>
+            <input id="pricingDays" type="number" min="3" max="30" value="3" aria-describedby="calc-help" />
+            <p id="calc-help" class="muted">Minimum 3 days. Table shows up to 14 days; calculator supports longer standard pricing.</p>
+            <div class="calc-result">
+              <p>Estimated price:</p>
+              <div id="calculatedPrice" class="price">$150</div>
             </div>
+            <button id="applyPrice" class="btn btn-primary">Use this price</button>
           </div>
-        </div>
-        <div class="trip-card">
-          <div class="trip-img" style="background-image:url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=700&q=80')">
-          </div>
-          <div class="trip-body">
-            <div class="trip-meta"><span>8 Days</span><span>Africa</span></div>
-            <h3>Serengeti Safari</h3>
-            <p>Witness the Great Migration up close on a luxury tented safari across Tanzania's golden plains.</p>
-            <div class="trip-footer">
-              <div class="trip-price"><span class="price-from">From</span><span class="price-num">$5,499</span></div>
-              <a href="#" class="btn btn-sm btn-primary">View Trip</a>
-            </div>
-          </div>
-        </div>
+        </aside>
       </div>
+
     </div>
   </section>
 
@@ -282,7 +263,7 @@
         </div>
         <div class="testimonial-card">
           <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p>"The Japan trip exceeded every expectation. Our guide was incredibly knowledgeable and the itinerary struck the perfect balance of culture, food, and downtime. 10 out of 10, no hesitation."</p>
+          <p>"The Japan trip exceeded every expectation. Our guide was incredibly knowledgeable and the itinerary struck the perfect balance of culture, food, and downtime. 10 out of 10."</p>
           <div class="testimonial-author">
             <div class="author-avatar" style="background:#6e9ec9">R</div>
             <div>
@@ -329,10 +310,10 @@
           <p>Crafting unforgettable journeys since 2015. Travel is not just where you go — it's who you become.</p>
           <div class="social-links">
             <a href="#" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/></svg>
             </a>
             <a href="#" aria-label="Twitter/X">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1"/></svg>
             </a>
             <a href="#" aria-label="Facebook">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
@@ -399,6 +380,100 @@
               s.textContent = "Selected: " + instance.formatDate(selectedDates[0], "Y-m-d");
             } else { s.textContent = ""; }
           }
+        });
+      }
+    });
+  </script>
+
+  <script>
+    // Where dropdown behavior and pricing calculator
+    document.addEventListener('DOMContentLoaded', function() {
+      var whereField = document.getElementById('whereField');
+      var whereInput = document.getElementById('whereInput');
+      var destDropdown = document.getElementById('destDropdown');
+      var destOptions = destDropdown ? Array.from(destDropdown.querySelectorAll('.dest-option')) : [];
+
+      function closeDropdown() {
+        destDropdown.classList.remove('open');
+        whereInput.setAttribute('aria-expanded', 'false');
+      }
+      function openDropdown() {
+        destDropdown.classList.add('open');
+        whereInput.setAttribute('aria-expanded', 'true');
+      }
+
+      if (whereField) {
+        whereField.addEventListener('click', function(e) {
+          // toggle dropdown
+          if (!destDropdown) return;
+          if (destDropdown.classList.contains('open')) closeDropdown(); else openDropdown();
+        });
+
+        destOptions.forEach(function(opt) {
+          opt.addEventListener('click', function(e) {
+            var val = opt.dataset.value || opt.textContent.trim();
+            whereInput.value = val;
+            closeDropdown();
+          });
+          opt.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              opt.click();
+            }
+          });
+        });
+
+        // close when clicking outside
+        document.addEventListener('click', function(e) {
+          if (!whereField.contains(e.target)) closeDropdown();
+        });
+      }
+
+      // Pricing calculator
+      var daysInput = document.getElementById('pricingDays');
+      var priceEl = document.getElementById('calculatedPrice');
+      var pricingRows = document.querySelectorAll('#pricingTableBody tr');
+
+      function computePrice(days) {
+        days = parseInt(days, 10);
+        if (isNaN(days) || days <= 3) return 150;
+        if (days >= 4 && days <= 7) return 150 + 25 * (days - 3);
+        // days >= 8
+        return 250 + 30 * (days - 7);
+      }
+
+      function formatCurrency(n) {
+        return '$' + n.toLocaleString();
+      }
+
+      function highlightTable(days) {
+        pricingRows.forEach(function(row) {
+          if (parseInt(row.dataset.days, 10) === days) row.classList.add('highlight'); else row.classList.remove('highlight');
+        });
+      }
+
+      function updatePrice() {
+        var days = parseInt(daysInput.value, 10);
+        if (isNaN(days) || days < 3) { days = 3; daysInput.value = 3; }
+        var price = computePrice(days);
+        priceEl.textContent = formatCurrency(price);
+        if (days >= 3 && days <= 14) highlightTable(days);
+        else pricingRows.forEach(function(r){ r.classList.remove('highlight'); });
+      }
+
+      if (daysInput) {
+        daysInput.addEventListener('input', updatePrice);
+        daysInput.addEventListener('change', updatePrice);
+        updatePrice();
+      }
+
+      // Optionally use the price (example hook)
+      var applyBtn = document.getElementById('applyPrice');
+      if (applyBtn) {
+        applyBtn.addEventListener('click', function() {
+          var days = parseInt(daysInput.value, 10) || 3;
+          var price = computePrice(days);
+          alert('Selected ' + days + ' days. Estimated price: ' + formatCurrency(price));
         });
       }
     });

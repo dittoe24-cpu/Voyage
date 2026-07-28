@@ -1,5 +1,5 @@
 /* =============================================
-   VOYAGE — Style Sheet
+   VOYAGE — Style Sheet (updated)
    ============================================= */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -7,6 +7,8 @@
 :root {
   --gold:    #c9a96e;
   --gold-lt: #e8d5b0;
+  --accent:  #6ea5c9;
+  --muted-accent: #eef6fa;
   --dark:    #0f0f0f;
   --dark-2:  #1a1a1a;
   --dark-3:  #242424;
@@ -182,23 +184,43 @@ h3 { font-size: 1.35rem; font-weight: 700; }
   border-radius: 2px;
   transition: var(--transition);
 }
+.hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* Mobile menu now positioned absolutely below the navbar so it is visible when opened */
 .mobile-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
   display: none;
   flex-direction: column;
   padding: 1rem 1.5rem 1.5rem;
   gap: 0.5rem;
-  background: rgba(15,15,15,0.96);
-  backdrop-filter: blur(20px);
+  background: rgba(15,15,15,0.98);
+  backdrop-filter: blur(18px);
+  z-index: 120;
+  border-radius: 12px;
+  margin: 0.5rem 1.25rem;
+  box-shadow: var(--shadow-lg);
+  max-height: 70vh;
+  overflow: auto;
+  transform-origin: top center;
+  transform: scaleY(0.95) translateY(-6px);
+  opacity: 0;
+  transition: transform 220ms ease, opacity 220ms ease;
 }
+.mobile-menu.open { display: flex; transform: scaleY(1) translateY(0); opacity: 1; }
+
 .mobile-menu a {
-  color: rgba(255,255,255,0.8);
+  color: rgba(255,255,255,0.9);
   text-decoration: none;
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   padding: 0.6rem 0;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
 }
-.mobile-menu.open { display: flex; }
 
 /* =============================================
    HERO
@@ -235,7 +257,7 @@ h3 { font-size: 1.35rem; font-weight: 700; }
   opacity: 0.25;
 }
 .shape-1 { width: 500px; height: 500px; background: var(--gold); top: -100px; right: -100px; animation: float1 12s ease-in-out infinite; }
-.shape-2 { width: 350px; height: 350px; background: #6ea5c9; bottom: 100px; left: -80px; animation: float2 15s ease-in-out infinite; }
+.shape-2 { width: 350px; height: 350px; background: var(--accent); bottom: 100px; left: -80px; animation: float2 15s ease-in-out infinite; }
 .shape-3 { width: 250px; height: 250px; background: #c96e9e; top: 40%; right: 20%; animation: float3 10s ease-in-out infinite; }
 
 @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(30px,-40px)} }
@@ -382,61 +404,63 @@ h3 { font-size: 1.35rem; font-weight: 700; }
 .search-btn { margin-left: 1rem; flex-shrink: 0; }
 
 /* =============================================
-   DESTINATIONS
+   PRICING CARD - styled to match the rest of the page
    ============================================= */
-.destinations-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: auto auto;
-  gap: 1.2rem;
+.simple-pricing-card {
+  background: linear-gradient(180deg, rgba(250,250,250,1), rgba(245,243,239,1));
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(0,0,0,0.04);
+  max-width: 640px;
+  margin: 0 auto;
 }
-.dest-card {
-  position: relative;
-  border-radius: var(--radius);
-  overflow: hidden;
+.days-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--white);
+  padding: 0.3rem;
+  border-radius: 999px;
+  border: 1px solid #eee;
+}
+.btn-toggle {
+  background: transparent;
+  border: none;
+  font-size: 1.05rem;
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
   cursor: pointer;
+  color: var(--text);
+  border-radius: 8px;
+  transition: background var(--transition), transform var(--transition);
 }
-.dest-large {
-  grid-column: 1;
-  grid-row: 1 / 3;
+.btn-toggle:hover { background: var(--muted); transform: translateY(-2px); }
+#pricingDaysSimple {
+  width: 80px;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
 }
-.dest-img {
-  width: 100%;
-  height: 100%;
-  min-height: 220px;
-  background-size: cover;
-  background-position: center;
-  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
-}
-.dest-large .dest-img { min-height: 460px; }
-.dest-card:hover .dest-img { transform: scale(1.06); }
-.dest-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 55%, transparent 100%);
-}
-.dest-info {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  padding: 1.2rem 1.4rem;
-  z-index: 2;
-  color: var(--white);
-}
-.dest-tag {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  background: rgba(201,169,110,0.85);
+.calc-result { margin-left: auto; text-align: right; }
+.calc-result .muted { font-size: 0.8rem; color: var(--text-2); margin-bottom: 0.25rem; }
+.price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
   color: var(--dark);
-  padding: 0.2rem 0.7rem;
-  border-radius: 100px;
-  margin-bottom: 0.4rem;
+  font-weight: 700;
 }
-.dest-info h3 { font-size: 1.3rem; line-height: 1.2; }
-.dest-info p  { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-top: 0.1rem; }
+
+/* Small adjustments to make the pricing card feel integrated on dark section backgrounds */
+.section #pricing .simple-pricing-card { margin-top: 1rem; }
 
 /* =============================================
    EXPERIENCES
@@ -472,74 +496,6 @@ h3 { font-size: 1.35rem; font-weight: 700; }
 .exp-icon svg { width: 26px; height: 26px; }
 .exp-card h3 { color: var(--white); margin-bottom: 0.6rem; font-size: 1.1rem; }
 .exp-card p  { color: rgba(255,255,255,0.5); font-size: 0.9rem; line-height: 1.65; }
-
-/* =============================================
-   TRIPS
-   ============================================= */
-.trips-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.5rem;
-}
-.trip-card {
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--white);
-  box-shadow: var(--shadow);
-  transition: var(--transition);
-}
-.trip-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
-}
-.trip-img {
-  height: 240px;
-  background-size: cover;
-  background-position: center;
-  position: relative;
-  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
-  overflow: hidden;
-}
-.trip-card:hover .trip-img { transform: scale(1.04); }
-.trip-badge {
-  position: absolute;
-  top: 1rem; left: 1rem;
-  background: var(--gold);
-  color: var(--dark);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0.3rem 0.8rem;
-  border-radius: 100px;
-}
-.trip-badge-new { background: #4caf50; color: var(--white); }
-.trip-body { padding: 1.5rem; }
-.trip-meta {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 0.7rem;
-}
-.trip-meta span {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-.trip-body h3 { margin-bottom: 0.5rem; }
-.trip-body p  { color: var(--text-2); font-size: 0.9rem; line-height: 1.65; }
-.trip-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 1.4rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid #f0f0f0;
-}
-.trip-price { display: flex; flex-direction: column; }
-.price-from { font-size: 0.72rem; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.08em; }
-.price-num  { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--text); }
 
 /* =============================================
    TESTIMONIALS
